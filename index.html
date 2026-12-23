@@ -35,6 +35,7 @@
   --accent-soft: #EFF4FF;
   --accent-soft-border: #CFE0FB;
   --chip-ink: #1E3A8A;
+  --slate: #64748B;
   --bar-grad: linear-gradient(180deg, #1E3A8A 0%, #2563EB 100%);
   --btn-grad: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 52%, #2563EB 100%);
   --ring: #DBEAFE;
@@ -60,6 +61,7 @@
     --accent-soft: rgba(59, 130, 246, .14);
     --accent-soft-border: rgba(147, 197, 253, .28);
     --chip-ink: #BFDBFE;
+    --slate: #94A3B8;
     --bar-grad: linear-gradient(180deg, #60A5FA 0%, #3B82F6 100%);
     --ring: rgba(59, 130, 246, .28);
     --shadow-card: none;
@@ -328,15 +330,28 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background: var(--line-strong);
   opacity: .75;
 }
-.job-date {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  line-height: 1.7;
-  color: var(--accent-ink);
+.job-when { display: flex; align-items: center; }
+.job-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.45;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
+}
+.job-status.is-current {
+  background: var(--btn-grad);
+  color: #FFFFFF;
+  box-shadow: 0 8px 16px -10px rgba(37, 99, 235, .8);
+}
+.job-status.is-former {
+  background: var(--card-soft);
+  border: 1px solid var(--line-strong);
+  color: var(--slate);
 }
 .job-org { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.015em; line-height: 1.42; color: var(--ink); }
 .job-role { margin: 1px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--ink-2); }
@@ -669,7 +684,6 @@ button.c-value {
   .job { grid-template-columns: 116px minmax(0, 1fr); column-gap: 14px; padding-left: 24px; }
   .job::before { top: 6px; }
   .job:not(:last-child)::after { top: 20px; }
-  .job-date { padding-top: 1px; }
   .book-cover { flex-basis: 104px; width: 104px; }
   .book-title { font-size: 18.5px; }
 }
@@ -802,7 +816,7 @@ button.c-value {
       </div>
       <ol class="timeline">
         <li class="job">
-          <div class="job-when"><span class="job-date">2023.04 ~ 현재</span></div>
+          <div class="job-when"><span class="job-status is-current">(현)</span></div>
           <div class="job-body">
             <h3 class="job-org">에이아이테크(AITECH)</h3>
             <p class="job-role">대표</p>
@@ -810,7 +824,7 @@ button.c-value {
           </div>
         </li>
         <li class="job">
-          <div class="job-when"><span class="job-date">2020.10 ~ 2026.11</span></div>
+          <div class="job-when"><span class="job-status is-former">(전)</span></div>
           <div class="job-body">
             <h3 class="job-org">아시아경제 교육센터</h3>
             <p class="job-role">주강사 · KDT 의료AI 교육과정(AI의학연구 및 의료서비스 개발) 등</p>
@@ -822,7 +836,7 @@ button.c-value {
           </div>
         </li>
         <li class="job">
-          <div class="job-when"><span class="job-date">2020.08 ~ 2022.11</span></div>
+          <div class="job-when"><span class="job-status is-former">(전)</span></div>
           <div class="job-body">
             <h3 class="job-org">대한상공회의소</h3>
             <p class="job-role">강사</p>
@@ -830,7 +844,7 @@ button.c-value {
           </div>
         </li>
         <li class="job">
-          <div class="job-when"><span class="job-date">2020.05 ~ 2020.09</span></div>
+          <div class="job-when"><span class="job-status is-former">(전)</span></div>
           <div class="job-body">
             <h3 class="job-org">한국소프트웨어기술진흥협회(KOSTA)</h3>
             <p class="job-role">강사</p>
@@ -838,7 +852,7 @@ button.c-value {
           </div>
         </li>
         <li class="job">
-          <div class="job-when"><span class="job-date">1987.07 ~ 1998.07</span></div>
+          <div class="job-when"><span class="job-status is-former">(전)</span></div>
           <div class="job-body">
             <h3 class="job-org">한국전자통신연구원(ETRI)</h3>
             <p class="job-role">연구원 · 초고속망기술지원팀</p>
